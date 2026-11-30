@@ -142,7 +142,7 @@ services:
     logging: *logging
 
   db:
-    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     restart: unless-stopped
     <<: *hardened
     # The image's entrypoint starts as root, takes the data folder and steps down to postgres.
@@ -182,7 +182,7 @@ services:
 
   backup:
     # Same image as the database, for a matching pg_dump. See backup.sh.
-    image: postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     restart: unless-stopped
     <<: *hardened
     # backup.sh runs as root: it reads the storage's files (another user's) and hands each
